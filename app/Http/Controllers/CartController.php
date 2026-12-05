@@ -1,5 +1,6 @@
-﻿<?php
+<?php
 namespace App\Http\Controllers;
+
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -17,8 +18,11 @@ class CartController extends Controller
         $p = Product::findOrFail($id);
         $cart = session()->get('cart', []);
         $cart[$id] = [
-            'id' => $p->id, 'name' => $p->name, 'price' => $p->price,
-            'grade' => $p->grade, 'image' => $p->image_url,
+            'id' => $p->id,
+            'name' => $p->name,
+            'price' => $p->price,
+            'grade' => $p->grade,
+            'image' => $p->image_url,
             'qty' => ($cart[$id]['qty'] ?? 0) + 1,
         ];
         session()->put('cart', $cart);
@@ -40,7 +44,9 @@ class CartController extends Controller
             'customer_address' => 'required|string|max:255',
         ]);
         $cart = session()->get('cart', []);
-        if (empty($cart)) return redirect()->route('cart.index');
+        if (empty($cart)) {
+            return redirect()->route('cart.index');
+        }
 
         $lines = ["Halo Raffa Thrift, saya ingin checkout pesanan:"];
         $total = 0;
@@ -52,7 +58,9 @@ class CartController extends Controller
         $lines[] = "\nTotal: Rp " . number_format($total, 0, ',', '.');
         $lines[] = "Nama: " . $request->customer_name;
         $lines[] = "Alamat: " . $request->customer_address;
-        if ($request->filled('notes')) $lines[] = "Catatan: " . $request->notes;
+        if ($request->filled('notes')) {
+            $lines[] = "Catatan: " . $request->notes;
+        }
 
         session()->forget('cart');
         $wa = 'https://' . 'wa.me/' . config('company.whatsapp') . '?text=' . rawurlencode(implode("\n", $lines));
