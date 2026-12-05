@@ -333,3 +333,5 @@ a.pager-btn:hover { color: var(--k-900); transform: translate(-3px, -3px); box-s
     .tag-body { padding-inline: .7rem; }
     .tag-summary { display: none; }
 }
+
+.modal-body { max-height: 75vh !important; overflow-y: auto !important; }
