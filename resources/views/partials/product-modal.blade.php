@@ -1,6 +1,6 @@
 {{-- Pop-up detail produk. Param: $product --}}
 <div class="modal fade" id="produk-{{ $product->id }}" tabindex="-1" aria-labelledby="judul-{{ $product->id }}" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content">
             <button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Tutup"></button>
             <div class="row g-0">
