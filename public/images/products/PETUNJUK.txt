@@ -1,0 +1,22 @@
+FOTO PRODUK RAFFA THRIFT
+========================
+Saat ini tiap produk memakai ilustrasi bawaan (.svg) di folder ini.
+Untuk memakai FOTO ASLI, taruh file foto di folder ini dengan nama = slug produk.
+Foto otomatis dipakai menggantikan ilustrasi (tidak perlu mengubah kode).
+
+Format yang dikenali: .webp  .jpg  .jpeg  .png
+Disarankan: rasio 1:1 (persegi), minimal 800 x 800 px.
+
+Nama file untuk 10 produk contoh:
+  topi-trucker-vintage.jpg
+  beanie-rajut-kabel.jpg
+  tote-bag-kanvas.jpg
+  sabuk-kulit-hitam.jpg
+  kacamata-retro-frame.jpg
+  jam-tangan-klasik.jpg
+  syal-flanel-kotak.jpg
+  dompet-kulit-lipat.jpg
+  kalung-rantai-silver.jpg
+  bucket-hat-washed.jpg
+
+Slug = nama produk huruf kecil, spasi diganti tanda hubung.
