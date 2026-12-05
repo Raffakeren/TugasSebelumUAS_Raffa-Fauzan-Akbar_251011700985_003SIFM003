@@ -18,6 +18,6 @@ class ImageUrl
 
         return str_starts_with($path, 'images/')
             ? asset($path)
-            : asset('storage/' . $path);
+            : url('/media/' . $path);
     }
 }

@@ -66,3 +66,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::get('/storage/{path}', function ($path) { $file = storage_path('app/public/' . $path); abort_unless(file_exists($file), 404); return response()->file($file); })->where('path', '.*');
+
+Route::get('/media/{path}', function ($path) { $file = storage_path('app/public/' . $path); abort_unless(file_exists($file), 404); return response()->file($file); })->where('path', '.*');
