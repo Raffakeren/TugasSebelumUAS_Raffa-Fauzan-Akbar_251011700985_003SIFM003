@@ -74,3 +74,9 @@ Route::post('/keranjang/tambah/{id}', [\App\Http\Controllers\CartController::cla
 Route::post('/keranjang/hapus/{id}', [\App\Http\Controllers\CartController::class, 'remove'])->name('cart.remove');
 Route::post('/keranjang/kosongkan', [\App\Http\Controllers\CartController::class, 'clear'])->name('cart.clear');
 Route::post('/keranjang/checkout', [\App\Http\Controllers\CartController::class, 'checkout'])->name('cart.checkout');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/pesanan', [\App\Http\Controllers\Admin\OrderController::class, 'index'])->name('orders.index');
+    Route::patch('/pesanan/{order}/status', [\App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])->name('orders.status');
+    Route::delete('/pesanan/{order}', [\App\Http\Controllers\Admin\OrderController::class, 'destroy'])->name('orders.destroy');
+});

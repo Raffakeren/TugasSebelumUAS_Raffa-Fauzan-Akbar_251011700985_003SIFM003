@@ -1,9 +1,9 @@
-﻿@extends('layouts.app')
-@section('title', 'Keranjang Belanja — Raffa Thrift')
+@extends('layouts.app')
+@section('title', 'Keranjang & Cek Ongkir — Raffa Thrift')
 @section('content')
 <section class="py-5"><div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h2 fw-bold mb-0">Keranjang Belanja</h1>
+        <h1 class="h2 fw-bold mb-0">Keranjang & Cek Ongkir</h1>
         <a href="{{ route('products.index') }}" class="btn btn-outline-light btn-sm">Lanjut Belanja</a>
     </div>
     @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
@@ -24,18 +24,39 @@
                     <form action="{{ route('cart.remove', $id) }}" method="POST">@csrf<button class="btn btn-outline-danger btn-sm">Hapus</button></form>
                 </div>
                 @endforeach
-                <div class="text-end pt-3"><small class="text-secondary d-block">Total Pembayaran</small><span class="h4 fw-bold">Rp {{ number_format($total, 0, ',', '.') }}</span></div>
+                <div class="pt-3">
+                    <div class="d-flex justify-content-between text-secondary mb-1"><span>Subtotal Produk</span><span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span></div>
+                    <div class="d-flex justify-content-between text-secondary mb-2"><span>Estimasi Ongkir</span><span id="ongkirText">Rp 10.000</span></div>
+                    <div class="d-flex justify-content-between border-top border-secondary pt-2"><span class="fw-bold">Total Pembayaran</span><span class="h4 fw-bold mb-0" id="totalText">Rp {{ number_format($subtotal + 10000, 0, ',', '.') }}</span></div>
+                </div>
             </div></div>
             <div class="col-lg-5"><div class="border border-secondary rounded p-4 bg-dark">
-                <h4 class="h5 fw-bold mb-3">Checkout Pesanan</h4>
+                <h4 class="h5 fw-bold mb-3">Data Pengiriman & Checkout</h4>
                 <form action="{{ route('cart.checkout') }}" method="POST">@csrf
                     <div class="mb-3"><label class="form-label">Nama Lengkap *</label><input type="text" name="customer_name" class="form-control bg-black text-light border-secondary" required></div>
-                    <div class="mb-3"><label class="form-label">Alamat Pengiriman *</label><textarea name="customer_address" rows="3" class="form-control bg-black text-light border-secondary" required></textarea></div>
+                    <div class="mb-3"><label class="form-label">No. WhatsApp *</label><input type="text" name="customer_phone" class="form-control bg-black text-light border-secondary" required placeholder="08xxxxxxxxxx"></div>
+                    <div class="mb-3"><label class="form-label">Kota Tujuan (Cek Ongkir) *</label>
+                        <select name="city" id="citySelect" class="form-select bg-black text-light border-secondary" required>
+                            @foreach($rates as $city => $cost)
+                                <option value="{{ $city }}" data-cost="{{ $cost }}">{{ $city }} (+Rp {{ number_format($cost, 0, ',', '.') }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Alamat Lengkap *</label><textarea name="customer_address" rows="2" class="form-control bg-black text-light border-secondary" required></textarea></div>
                     <div class="mb-3"><label class="form-label">Catatan (Opsional)</label><input type="text" name="notes" class="form-control bg-black text-light border-secondary"></div>
-                    <button type="submit" class="btn btn-success w-100 fw-bold"><i class="bi bi-whatsapp me-1"></i> Checkout via WhatsApp</button>
+                    <button type="submit" class="btn btn-success w-100 fw-bold"><i class="bi bi-whatsapp me-1"></i> Simpan Pesanan & Checkout WA</button>
                 </form>
             </div></div>
         </div>
+        <script>
+            const sub = {{ $subtotal }};
+            const sel = document.getElementById('citySelect');
+            sel.addEventListener('change', function() {
+                const cost = parseInt(this.options[this.selectedIndex].dataset.cost || 0);
+                document.getElementById('ongkirText').innerText = 'Rp ' + cost.toLocaleString('id-ID');
+                document.getElementById('totalText').innerText = 'Rp ' + (sub + cost).toLocaleString('id-ID');
+            });
+        </script>
     @endif
 </div></section>
 @endsection
