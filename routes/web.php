@@ -68,3 +68,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 Route::get('/storage/{path}', function ($path) { $file = storage_path('app/public/' . $path); abort_unless(file_exists($file), 404); return response()->file($file); })->where('path', '.*');
 
 Route::get('/media/{path}', function ($path) { $file = storage_path('app/public/' . $path); abort_unless(file_exists($file), 404); return response()->file($file); })->where('path', '.*');
+
+Route::get('/keranjang', [\App\Http\Controllers\CartController::class, 'index'])->name('cart.index');
+Route::post('/keranjang/tambah/{id}', [\App\Http\Controllers\CartController::class, 'add'])->name('cart.add');
+Route::post('/keranjang/hapus/{id}', [\App\Http\Controllers\CartController::class, 'remove'])->name('cart.remove');
+Route::post('/keranjang/kosongkan', [\App\Http\Controllers\CartController::class, 'clear'])->name('cart.clear');
+Route::post('/keranjang/checkout', [\App\Http\Controllers\CartController::class, 'checkout'])->name('cart.checkout');

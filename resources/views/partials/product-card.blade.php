@@ -1,4 +1,4 @@
-{{-- Kartu produk berbentuk label gantung. Param: $product. Klik "Lihat Detail" membuka pop-up. --}}
+﻿{{-- Kartu produk berbentuk label gantung. Param: $product. Klik "Lihat Detail" membuka pop-up. --}}
 <article class="hang-tag h-100">
     <div class="tag-body d-flex flex-column h-100">
         <div class="tag-meta">
@@ -21,9 +21,8 @@
 
         <div class="tag-foot mt-auto">
             <span class="tag-price">{{ $product->price_label }}</span>
-            <button type="button" class="btn btn-ghost btn-sm" data-bs-toggle="modal" data-bs-target="#produk-{{ $product->id }}">
-                Lihat Detail
-            </button>
+            <div class="d-flex gap-1"><form action="{{ route('cart.add', $product->id) }}" method="POST">@csrf<button type="submit" class="btn btn-raffa btn-sm">+ Keranjang</button></form><button type="button" class="btn btn-ghost btn-sm" data-bs-toggle="modal" data-bs-target="#produk-{{ $product->id }}">Detail</button></div>
         </div>
     </div>
 </article>
+

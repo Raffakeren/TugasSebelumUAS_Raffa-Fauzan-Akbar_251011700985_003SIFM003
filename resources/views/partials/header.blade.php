@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg site-nav sticky-top">
+﻿<nav class="navbar navbar-expand-lg site-nav sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
             @include('partials.logo', ['uid' => 'hdr', 'size' => 38])
@@ -30,6 +30,7 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}"><small>06</small>Kontak</a>
                 </li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('cart.*') ? 'active' : '' }}" href="{{ route('cart.index') }}"><small>07</small>Keranjang ({{ collect(session('cart', []))->sum('qty') }})</a></li>
                 <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
                     <a class="btn btn-raffa btn-sm" href="https://wa.me/{{ config('company.whatsapp') }}" target="_blank" rel="noopener">
                         <i class="bi bi-whatsapp me-1"></i> Chat WA
@@ -39,3 +40,4 @@
         </div>
     </div>
 </nav>
+
